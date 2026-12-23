@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia N1 AW Fibra</title>
+<meta name="claude:search" content="Guia de consulta para suporte N1 de provedor de fibra. O atendente busca um sintoma, abre o roteiro do problema com o que alinhar e o que fazer, copia mensagens prontas e consulta o passo a passo de ativação de equipamento, conferência de CTO e manual de redes. Menu lateral preto, destaques verde-limão e fundo claro. Também conhecido como base de conhecimento ou playbook de suporte.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ef,#0b0c0b);--ink:light-dark(#101010,#f4f6ef);--soft:light-dark(#565a50,#a9ad9f);--card:light-dark(#fff,#161815);--line:light-dark(#d9ddd0,#30342b);--in:light-dark(#f4f6ef,#0b0c0b);--lime:#b2ea1b;--on:#101010;--limet:light-dark(#4c650a,#b2ea1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,"Segoe UI",sans-serif;overflow-x:clip;display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4vw,46px)}h2{font-size:clamp(24px,2.6vw,31px)}h3{font-size:19px}
+p{margin:0;max-width:68ch}ul,ol{margin:0;padding-left:1.3em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--limet);outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}[hidden]{display:none!important}
+.side{background:#05060a;color:#f4f6ef;position:sticky;top:0;height:100vh;padding:26px 14px 20px;display:flex;flex-direction:column;gap:30px;border-right:1px solid #22251e}
+.side img{width:124px;height:auto;display:block;margin-left:10px}
+.side nav{display:grid;gap:4px}
+.side a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:10px;color:#c9cdbf;text-decoration:none;font-weight:500}
+.side svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side a:hover{background:#181b15;color:#fff}.side a[aria-current]{background:var(--lime);color:var(--on);font-weight:600}
+.lg small{display:block;font-size:13px;font-weight:400;line-height:1.3}.lg{padding:7px 0;line-height:1.3}.ct{display:none}
+.side a:focus-visible{outline-color:#fff}
+.quem{margin-top:auto;padding:14px;border-top:1px solid #22251e;font-size:14px;color:#a9ad9f}.quem b{display:block;color:#f4f6ef;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px clamp(16px,3vw,40px);display:flex;gap:12px;align-items:center}
+.find{flex:1;position:relative;max-width:720px}
+.top .bt{margin-left:auto;flex:none}
+main{padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) 64px;max-width:1320px;margin-inline:auto}
+section{display:grid;gap:22px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--in)}
+.top input,.msgf input,.msgf select{background:var(--card)}
+textarea{resize:vertical}
+#busca{min-height:50px;border-color:var(--ink)}
+label{display:grid;gap:5px;font-weight:500;font-size:15px}
+.hero{background:#05060a;color:#f4f6ef;border-radius:20px;padding:clamp(22px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden;position:relative;border:1px solid #22251e}
+.hero>div{position:relative;display:grid;gap:16px}.hero .lead{color:#b9bdb0}
+.fio{position:absolute;inset:auto 0 0 0;width:100%;height:100%;pointer-events:none}
+.ont{background:#191c17;border:1px solid #3a3f33;border-radius:18px;padding:20px;margin-top:44px;box-shadow:inset 0 1px 0 #4b5143}
+.ont::before,.ont::after{content:"";position:absolute;bottom:100%;width:12px;height:44px;background:#191c17;border:1px solid #3a3f33;border-bottom:0;border-radius:8px 8px 0 0;left:14%}
+.ont::after{left:auto;right:14%}.ont p{color:#b9bdb0}
+.leds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.leds button{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;padding:14px;border-radius:12px;border:1px solid #3a3f33;background:#05060a;color:inherit}
+.leds button:hover{border-color:var(--lime)}
+.leds i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 28%,transparent);margin:4px}
+.leds strong{font-weight:600}.leds span{grid-column:2;color:#b9bdb0;font-size:14px;line-height:1.35}
+.sit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sit button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;display:grid;gap:6px;align-content:start}
+.sit button:hover{border-color:var(--ink)}
+.sit strong,.res strong{font-weight:600;font-size:18px;line-height:1.25}
+.sit span,.res span{color:var(--soft);font-size:15px}
+.res{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:2px;max-height:min(70vh,560px);overflow-y:auto;box-shadow:0 18px 40px #0004}
+.res button{border:0;background:transparent;border-radius:9px;padding:11px 12px;text-align:left;display:grid;gap:1px}
+.res button:hover,.res button:focus-visible{background:var(--bg)}.res p{padding:12px}
+.res strong{font-size:16px}.res span{font-size:14px}.res small{font-size:13px;color:var(--limet);font-weight:600}
+.rule{background:var(--lime);color:var(--on);border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+.rule ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 10px;font-weight:600}
+.rule li:not(:last-child)::after{content:"→";margin-left:10px}
+.duo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,30px);display:grid;gap:18px}
+.lead{color:var(--soft)}
+.chk{list-style:none;padding:0;display:grid;gap:2px}
+.chk label{display:grid;grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:16px;padding:9px 0;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0;margin:1px 0;accent-color:var(--limet)}
+.opts{display:grid;gap:10px}
+.opts button{min-height:56px;text-align:left;padding:12px 18px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.opts button::after{content:"→"}.opts button:hover{background:var(--lime);color:var(--on);border-color:var(--lime)}
+.bt{min-height:46px;padding:9px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--card);font-weight:600}
+.bt.p{background:var(--lime);color:var(--on)}.bt.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bt:hover{filter:brightness(.93)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.say{background:var(--bg);border-radius:12px;padding:16px;display:grid;gap:10px;justify-items:start;white-space:pre-line}
+.warn{border:2px solid var(--limet);border-radius:12px;padding:12px 16px}
+.tag{justify-self:start;background:var(--lime);color:var(--on);font-weight:600;border-radius:8px;padding:5px 12px;font-size:15px}
+.trail{padding-left:1.2em;display:grid;gap:10px;font-size:15px;margin-top:12px}.trail b{display:block;font-weight:600}
+summary{cursor:pointer;min-height:44px;align-content:center;font-weight:500}
+.out{font:14px/1.55 "Geist Mono",ui-monospace,Consolas,monospace;min-height:230px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;align-items:end}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.msgs article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.msgs p{white-space:pre-line;flex:1}.msgs .bt{align-self:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.chips a{min-height:44px;border-radius:22px;padding:8px 16px;border:1.5px solid var(--line);background:var(--card);color:inherit;text-decoration:none}
+.chips a:hover,.chips button:hover{border-color:var(--ink)}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.man{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.man .full{grid-column:1/-1}
+dl{margin:0;display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+code{background:var(--bg);color:var(--ink);border-radius:6px;padding:2px 7px;font:14px "Geist Mono",ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cab ol{display:grid;gap:5px;padding-left:1.4em;margin-top:10px;font-size:15px}
+.cab i{display:block;height:9px;border-radius:5px;border:1px solid #0004}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;background:var(--lime);color:var(--on);padding:12px 20px;border-radius:12px;font-weight:600;z-index:9;box-shadow:0 8px 24px #0005}
+@media(max-width:1080px){.duo,.man{grid-template-columns:minmax(0,1fr)}.sit{grid-template-columns:1fr 1fr}}
+@media(min-width:861px) and (max-width:1080px){body{grid-template-columns:208px minmax(0,1fr)}.leds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){body{display:block;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.side{position:static;height:auto;padding:12px 16px;border:0}.side img{width:88px;margin:0}.quem{display:none}
+.side nav{position:fixed;z-index:8;inset:auto 0 0 0;background:#05060a;border-top:1px solid #30342b;grid-auto-flow:column;grid-auto-columns:minmax(66px,1fr);overflow-x:auto;scrollbar-width:none;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.side a{flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:0 2px;font-size:13px;letter-spacing:-.02em}.lg{display:none}.ct{display:block}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.top .bt{padding-inline:14px}.top .bt span{display:none}}
+@media(max-width:380px){.leds,.sit{grid-template-columns:minmax(0,1fr)}.side a{font-size:12px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+.prob{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.plist{display:grid;gap:4px;position:sticky;top:92px}
+.plist button{min-height:46px;text-align:left;padding:9px 14px;border:0;border-radius:10px;background:transparent;font-weight:500;line-height:1.3}
+.plist button:hover{background:var(--card)}.plist [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.al{white-space:normal}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:26px}
+.steps>li{counter-increment:s;display:grid;gap:10px;padding-left:50px;position:relative}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-5px;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--on);font-weight:600;display:grid;place-items:center}
+.se{gap:0;border-top:1px solid var(--line)}.se div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.se dd{color:var(--ink)}
+.num{display:grid;gap:8px}
+@media(max-width:1080px){.prob{grid-template-columns:minmax(0,1fr)}.plist{position:static;display:flex;overflow-x:auto;gap:8px;padding:4px 4px 10px}.plist button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:22px}}
+@media(max-width:480px){.se div{grid-template-columns:minmax(0,1fr);gap:2px}.steps>li{padding-left:0}.steps>li::before{position:static}}
+</style>
+</head>
+<body>
+<header class="side"><img src="data:image/webp;base64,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" width="320" height="134" alt="AW Fibra">
+<nav aria-label="Seções"><a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início</a><a href="#problemas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Problemas</a><a href="#scripts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Scripts</a><a href="#conferencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/></svg><span class="lg">Conferência de CTO</span><span class="ct">CTO</span></a><a href="#ativacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></svg><span class="lg">Ativação de clientes<small>Rede Azul, Prime e outros</small></span><span class="ct">Ativação</span></a><a href="#dax"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><span class="lg">Clientes DAX<small>SGP</small></span><span class="ct">DAX</span></a><a href="#manual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 4v16M12.500 9h3.500M12.500 13h3.500"/></svg>Manual</a></nav>
+<div class="quem">Guia N1<b id="quem">Suporte</b></div></header>
+<div>
+<div class="top"><div class="find"><input id="busca" type="search" autocomplete="off" aria-label="Buscar no guia" placeholder="Buscar: luz vermelha, TV travando"><div class="res" id="res" aria-live="polite" hidden></div></div></div>
+<main>
+
+<section id="v-inicio">
+<div class="hero"><svg class="fio" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#b2ea1b" stroke-width="2"><path d="M0 372C180 372 230 300 400 330S640 400 1000 340" vector-effect="non-scaling-stroke"/><path d="M0 384C200 384 260 330 420 350S660 408 1000 362" opacity=".45" vector-effect="non-scaling-stroke"/></svg><div>
+<h1>O que está acontecendo com o cliente?</h1>
+<p class="lead">Escolha o que o cliente vê no equipamento ou busque o sintoma no topo da tela.</p>
+</div>
+<div class="ont" id="ont"><p>O que o cliente vê?</p><div class="leds">
+<button data-p="loss" style="--c:#ff3b3b"><i></i><strong>Luz vermelha</strong><span>LOS acesa ou piscando</span></button>
+<button data-p="dying" style="--c:#4d6873"><i></i><strong>Tudo apagado</strong><span>Equipamento não liga</span></button>
+<button data-p="reset" style="--c:#ffc53d"><i></i><strong>Rede “AW-”</strong><span>O nome do Wi-Fi mudou</span></button>
+<button data-p="lento" style="--c:#4be38a"><i></i><strong>Luzes normais</strong><span>Conectado, mas lento</span></button>
+</div></div></div>
+<div class="sit" id="sit"></div>
+<div class="rule"><h3>A pergunta que resolve: o problema acontece onde?</h3><ol><li>Cliente</li><li>Roteador</li><li>Instalação</li><li>Infra</li><li>Rede</li><li>Internet</li></ol></div>
+</section>
+
+<section id="v-problemas" hidden><h1>Como resolver</h1>
+<div class="prob"><div class="plist" id="plist" role="group" aria-label="Problemas"></div><div class="card" id="rot"></div></div></section>
+
+<section id="v-scripts" hidden>
+<h1>Scripts de atendimento</h1>
+<div class="f msgf"><label>Seu nome<input id="eu" autocomplete="name"></label><label>Nome do cliente<input id="cli" autocomplete="off"></label>
+<label>Período<select id="per"><option value="dia">Bom dia</option><option value="tarde">Boa tarde</option><option value="noite">Boa noite</option></select></label>
+<label>Prazo do rompimento<select id="prazo"><option value="6">até 6 horas</option><option value="4">até 4 horas</option></select></label></div>
+<div class="chips" id="cats"></div><div class="msgs" id="msgs"></div></section>
+
+<section id="v-conferencia" hidden>
+<h1>Conferência de CTO</h1>
+<div class="man">
+<div class="card full" id="a-conf"><h2>Conferência de CTO pelo U2000</h2>
+<p>Use quando o técnico está no local para ativar um cliente e a CTO está cheia, sem porta disponível. Também serve só para saber qual cliente está em cada porta.</p>
+<ol class="steps">
+<li><h3>Descubra a OLT e a PON da CTO</h3><ul><li>Peça ao técnico o número da CTO.</li><li>Pesquise a CTO no IXC e anote em qual OLT e em qual PON ela está.</li></ul></li>
+<li><h3>Abra a PON no U2000</h3><ul><li>Entre no U2000 com o usuário e a senha que você recebeu.</li><li>Na lista com as OLTs de toda a rede, abra a OLT que você anotou.</li><li>Dentro dela, abra a mesma PON. Vão aparecer os clientes que estão nela.</li><li>Se a CTO tiver PONs diferentes, verifique uma por uma.</li></ul>
+<p>A conferência é feita por essa lista: conforme o técnico tira os conectores, os clientes caem ou não.</p></li>
+<li><h3>Registre quem já está fora, antes de mexer nas portas</h3><ul><li>Tire um print dos clientes que já constam offline.</li><li>Copie o modelo de conferência e coloque esses clientes na lista de quem já estava fora.</li></ul>
+<div class="row"><button class="bt" data-msg="conf">Copiar modelo de conferência</button></div></li>
+<li><h3>Descubra no IXC por que cada um está fora</h3><dl class="se">
+<div><dt>Queda de energia (Dying Gasp)</dt><dd>Continua sendo cliente. Não mexa no cadastro.</dd></div>
+<div><dt>Bloqueado</dt><dd>Continua sendo cliente. Não mexa no cadastro.</dd></div>
+<div><dt>Cancelado</dt><dd>Desautorize e delete o perfil fibra. Depois atualize o U2000 e, se ele ainda aparecer lá, delete também.</dd></div></dl>
+<p class="warn"><strong>Atenção:</strong> confirme no IXC que o contrato está mesmo cancelado antes de deletar.</p></li>
+<li><h3>Teste porta por porta com o técnico</h3><ul><li>O técnico tira o conector de uma porta.</li><li>Espere uns 20 segundos, que é o tempo para a queda aparecer no U2000.</li></ul>
+<dl class="se"><div><dt>Caiu um cliente</dt><dd>A porta está em uso. Peça para conectar de novo na hora, anote o cliente e vá para a próxima.</dd></div>
+<div><dt>Não caiu ninguém</dt><dd>A porta está livre. Antes de usar, confira se ela não é de um cliente da lista de quem já estava fora.</dd></div></dl>
+<div class="row"><button class="bt" data-msg="porta">Copiar mensagem para o técnico</button></div></li>
+<li><h3>Feche a conferência</h3><ul><li>Confira se todos os clientes que caíram no teste voltaram.</li><li>Termine de preencher o modelo com o cliente de cada porta e as portas livres.</li><li>Se for ativação, passe a porta livre para o técnico.</li></ul></li>
+</ol></div>
+</div></section>
+
+<section id="v-ativacao" hidden>
+<h1>Ativação de clientes</h1>
+<div class="chips"><button data-h="a-azul">Rede Azul</button><button data-h="a-qual">Fibra Prime</button><button data-h="a-pixc">i7, GRP e Serentel</button><button data-h="a-some">CTO não aparece</button></div>
+<div class="man">
+<div class="card full" id="a-lib"><h2>Como liberar um equipamento</h2><ol class="num">
+<li>Descubra de quem é o cliente (AW, Rede Azul, Prime, i7, GRP ou Serentel) e de quem é a CTO. O IXC mostra a CTO.</li>
+<li>Peça uma foto da etiqueta e anote o serial e o MAC.</li>
+<li>Entre na plataforma dessa rede e ache o cliente ou a porta.</li>
+<li>Se houver um equipamento antigo, desautorize antes.</li>
+<li>Autorize o novo e confira se o serial está igual ao da etiqueta.</li>
+<li>Confira o sinal, coloque o PPPoE e mande o print para o técnico.</li></ol></div>
+<div class="card full" id="a-azul"><h2>Liberar equipamento na Rede Azul</h2>
+<ol class="steps">
+<li><h3>Tenha em mãos</h3><ul><li>PPPoE do cliente.</li><li>CTO em que ele está sendo instalado e a porta da CTO.</li><li>Contrato do cliente.</li></ul></li>
+<li><h3>Preencha a ativação na Rede Azul</h3><dl class="se">
+<div><dt>Porta do equipamento</dt><dd>Geralmente 4.</dd></div>
+<div><dt>Data</dt><dd>O dia em que a ativação está sendo feita.</dd></div>
+<div><dt>PPPoE</dt><dd>O PPPoE do cliente.</dd></div>
+<div><dt>CTO</dt><dd>A CTO em que o cliente está sendo instalado.</dd></div>
+<div><dt>Porta da CTO</dt><dd>A porta usada na instalação.</dd></div></dl></li>
+<li><h3>Envie e confira o sinal</h3><ul><li>Clique em enviar e espere o script terminar de rodar.</li><li>Veja com quanto de sinal óptico o equipamento foi ativado.</li><li>Tire um print e mande para o técnico.</li></ul>
+<div class="row"><button class="bt" data-msg="ativ">Copiar mensagem para o técnico</button></div></li>
+<li><h3>Cadastre o perfil fibra no IXC</h3><dl class="se">
+<div><dt>CTO</dt><dd>A CTO do cliente.</dd></div>
+<div><dt>Porta</dt><dd>A porta da CTO.</dd></div>
+<div><dt>Contrato</dt><dd>O contrato do cliente.</dd></div>
+<div><dt>Transmissor</dt><dd>Sempre 112.</dd></div></dl></li>
+</ol></div>
+<div class="card full" id="a-qual"><h2>Outros provedores: por onde ativar?</h2>
+<p>Também atendemos clientes da Fibra Prime, i7, GRP e Serentel. Quem decide o caminho é a CTO.</p><ol class="num">
+<li>O técnico manda a localização da CTO.</li>
+<li>Procure essa CTO no IXC.</li>
+<li>Veja se ela aparece como CTO da Prime ou se é uma CTO nossa.</li></ol>
+<dl class="se"><div><dt>Aparece “CTO da Prime”</dt><dd>Faça a ativação no site da Prime. É a única exceção.</dd></div>
+<div><dt>É CTO nossa, da rede verde</dt><dd>Faça a ativação pelo IXC. É igual para Prime, i7, GRP e Serentel.</dd></div></dl>
+<div class="row"><button class="bt" data-h="a-prime">Ver pelo site da Prime</button><button class="bt" data-h="a-pixc">Ver pelo IXC</button></div></div>
+<div class="card full" id="a-prime"><h2>CTO da Prime: liberar pelo site da Prime</h2>
+<p>Use quando a CTO é da Prime. O cliente não é da nossa rede, então a autorização é só no site da Prime.</p>
+<ol class="steps">
+<li><h3>Tenha em mãos</h3><ul><li>MAC ou serial number do equipamento.</li><li>PPPoE do cliente.</li></ul></li>
+<li><h3>Ache o equipamento</h3><ul><li>Pesquise pelo MAC ou pelo serial number.</li></ul></li>
+<li><h3>Ative</h3><ul><li>Clique em ativar.</li><li>Coloque o PPPoE do cliente.</li><li>Clique em enviar. O equipamento será autorizado.</li></ul></li>
+<li><h3>Mande o sinal para o técnico</h3><ul><li>Tire um print do sinal de fibra no site da Prime e envie para o técnico.</li></ul>
+<div class="row"><button class="bt" data-msg="ativ">Copiar mensagem para o técnico</button></div>
+<p class="warn"><strong>Atenção:</strong> não registre nada no IXC neste caso.</p></li>
+</ol></div>
+<div class="card full" id="a-pixc"><h2>Ativar pelo IXC: Prime, i7, GRP e Serentel</h2>
+<p>Use quando o cliente é de um desses provedores e a CTO é nossa, da rede verde. Os passos são os mesmos, só muda o nome do provedor.</p>
+<ol class="steps">
+<li><h3>Peça ao técnico</h3><ul><li>Foto da etiqueta do equipamento, com o MAC.</li><li>CTO e porta em que o cliente foi ligado.</li><li>Nome do cliente e de qual provedor ele é.</li></ul></li>
+<li><h3>Ache o equipamento no IXC</h3><ul><li>Entre em autorizar ONUs. Vão aparecer os MACs das ONUs.</li><li>Compare com o MAC da foto que o técnico mandou.</li><li>Quando achar o mesmo MAC, clique em autorizar.</li></ul>
+<p class="warn"><strong>Atenção:</strong> confira o MAC inteiro. Se autorizar o errado, você ativa o equipamento de outro cliente.</p></li>
+<li><h3>Preencha CTO, porta e contrato</h3><dl class="se">
+<div><dt>CTO</dt><dd>A que o técnico mandou.</dd></div>
+<div><dt>Porta</dt><dd>A que o técnico mandou.</dd></div>
+<div><dt>Contrato</dt><dd>Pesquise o nome do provedor. Na Prime, é “Fibra Prime locação de portas”.</dd></div></dl></li>
+<li><h3>Registre o login em outra aba</h3><ul><li>Deixe a ativação aberta e abra o IXC em outra aba.</li><li>No contrato do provedor, vá em logins e abra um login livre.</li><li>Troque o nome do login para este formato e salve:</li></ul>
+<div class="say">PROVEDOR-NOME DO CLIENTE-CTO-PORTA</div>
+<dl class="se"><div><dt>Fibra Prime</dt><dd>PRIME-MARIA-1234-6</dd></div>
+<div><dt>i7</dt><dd>I7-MARIA-1234-6</dd></div>
+<div><dt>GRP</dt><dd>GRP-MARIA-1234-6</dd></div>
+<div><dt>Serentel</dt><dd>SERENTEL-MARIA-1234-6</dd></div></dl>
+<ul><li>Copie o login, volte para a aba da ativação e cole no campo de login.</li></ul></li>
+<li><h3>Escolha o perfil do equipamento</h3><dl class="se">
+<div><dt>É uma ONT</dt><dd>Escolha “ONT roteada” do provedor. Exemplo: Fibra Prime ONT roteada.</dd></div>
+<div><dt>É uma ONU</dt><dd>Escolha “ONU Bridge” do provedor. Exemplo: Fibra Prime ONU Bridge.</dd></div></dl></li>
+<li><h3>Autorize e confira o sinal</h3><ul><li>Clique em salvar e depois em autorizar.</li><li>Veja o sinal de fibra no resumo de potência.</li><li>Tire um print, mande para o técnico e peça para ele ver se subiu a conexão.</li></ul>
+<div class="row"><button class="bt" data-msg="ativP">Copiar mensagem para o técnico</button></div></li>
+</ol></div>
+<div class="card full" id="a-some"><h2>A CTO não aparece na liberação</h2><ol class="num">
+<li>No IXC, abra o Inmap e entre em Caixas de atendimento.</li>
+<li>Pesquise a CTO que não aparece e vá em interface.</li>
+<li>Anote o número que está na interface.</li>
+<li>Coloque ou tire um número. Com isso, a CTO deve aparecer na liberação.</li>
+<li>Volte a interface para o número que você anotou.</li></ol></div>
+</div></section>
+
+<section id="v-dax" hidden>
+<h1>Clientes DAX (SGP)</h1>
+<div class="man">
+<div class="card full" id="a-sgp"><h2>Consultar cliente da DAX no SGP</h2>
+<p>O SGP serve só para ver se o cliente da DAX está online ou offline. Nele não se faz ativação.</p>
+<ol class="steps">
+<li><h3>Reconheça o cliente da DAX</h3><ul><li>O cadastro aparece no IXC, mas não consta online e não tem atendimento.</li><li>Geralmente ele chama para saber se está com ou sem conexão.</li></ul></li>
+<li><h3>Consulte no SGP</h3><ul><li>Acesse o SGP e pesquise o cliente.</li><li>Veja se ele está online ou offline.</li></ul></li>
+<li><h3>Resolva de acordo com o SGP</h3><dl class="se">
+<div><dt>Está online</dt><dd>Avise o cliente que a conexão consta online.</dd></div>
+<div><dt>Está offline</dt><dd>Abra uma O.S. e avise o cliente.</dd></div></dl>
+<div class="row"><button class="bt" data-msg="os">Copiar modelo de O.S.</button></div></li>
+</ol></div>
+</div></section>
+
+<section id="v-manual" hidden>
+<h1>Manual de redes</h1>
+<div class="chips"><a href="#m-rapido">Onde investigar</a><a href="#m-comandos">Comandos</a><a href="#m-sinal">Sinal de fibra</a><a href="#m-equip">Equipamentos</a><a href="#m-internet">Internet</a><a href="#m-cabos">Cabos</a><a href="#m-osi">Modelo OSI</a></div>
+<div class="man">
+<div class="card" id="m-rapido"><h2>Onde investigar</h2><dl>
+<dt>Só um dispositivo</dt><dd>Dispositivo ou Wi-Fi. Se só um celular está lento, não culpe a fibra.</dd>
+<dt>Vários dispositivos</dt><dd>Roteador ou conexão.</dd>
+<dt>Vários clientes da mesma PON</dt><dd>Infraestrutura.</dd>
+<dt>Perda ou latência nos testes</dt><dd>Rede.</dd>
+<dt>Só um aplicativo ou servidor</dt><dd>O serviço de destino.</dd>
+<dt>IP inválido</dt><dd>Problema no DHCP.</dd>
+<dt>Sem internet</dt><dd>Verificar o gateway.</dd>
+<dt>Wi-Fi conectado, mas sem internet</dt><dd>Problema no provedor ou no DNS.</dd></dl></div>
+<div class="card" id="m-comandos"><h2>Checklist e comandos</h2>
+<p>Verificar cabos, conferir as luzes, reiniciar o equipamento, conferir o IP e testar a conexão.</p><dl>
+<dt><code>ipconfig</code></dt><dd>Mostra IP, máscara e gateway do computador.</dd>
+<dt><code>ping -n 100 8.8.8.8</code></dt><dd>Testa a conexão com 100 envios. Olhe latência, perda e oscilação.</dd>
+<dt><code>tracert 8.8.8.8</code></dt><dd>Mostra o caminho. Um * sozinho não é defeito: alguns equipamentos não respondem a esse teste.</dd>
+<dt>WinMTR</dt><dd>Mostra em qual ponto do caminho começa a perda de pacotes.</dd></dl></div>
+<div class="card full" id="m-sinal"><h2>Sinal de fibra: compare sempre com a CTO</h2>
+<p>O valor sozinho não fecha o diagnóstico. No perfil fibra do cliente, no IXC, veja o sinal dos outros clientes da mesma CTO e compare.</p><dl>
+<dt>Entre -17 e -25 dBm</dt><dd>Geralmente normal.</dd>
+<dt>-26 ou -27 dBm</dt><dd>Zona de dúvida. Decida pela comparação com a CTO.</dd>
+<dt>-28 dBm ou pior (-29, -30, -32)</dt><dd>Irregular. Quanto mais negativo, mais fraco o sinal.</dd>
+<dt>Só o cliente está pior que a CTO</dt><dd>Agendar técnico externo.</dd>
+<dt>Vários clientes da CTO irregulares</dt><dd>Acionar a infraestrutura.</dd></dl></div>
+<div class="card full" id="a-cto"><h2>Comparar o sinal com a CTO</h2><p>Para saber se o problema é do cliente ou da região. Tudo é feito pelo IXC.</p><ol class="num">
+<li>Abra o perfil fibra do cliente. Ali aparece a CTO dele.</li>
+<li>Veja todos os clientes que estão nessa CTO.</li>
+<li>Confira quem está online e quem está offline.</li>
+<li>Compare os sinais para achar o padrão da CTO. O sinal da maioria é a referência.</li>
+<li>Veja se só o seu cliente está com sinal alto ou se são todos.</li>
+<li>Se a CTO toda caiu, analise as CTOs ao redor, no sentido do cabo da fibra.</li></ol>
+<p class="lead">Sinal alto é sinal ruim, como -28, -29 ou -32 dBm.</p>
+<dl class="se"><div><dt>Todos da CTO estão OFF</dt><dd>Infra. Confira as outras CTOs para saber se o problema é maior.</dd></div>
+<div><dt>Vários clientes com sinal alto</dt><dd>Infra.</dd></div>
+<div><dt>Só um cliente com sinal alto</dt><dd>Problema no drop. Técnico externo.</dd></div>
+<div><dt>Só um cliente em LOSS</dt><dd>Técnico externo.</dd></div></dl></div>
+<div class="card" id="m-equip"><h2>Equipamentos</h2><dl>
+<dt>Roteador</dt><dd>Distribui a internet para os dispositivos. Faz NAT, DHCP e Wi-Fi. Configurações comuns: WAN, LAN, DHCP e Wireless.</dd>
+<dt>Switch</dt><dd>Conecta vários dispositivos na mesma rede. Pode ser gerenciável ou não gerenciável.</dd>
+<dt>Access point</dt><dd>Expande o Wi-Fi. O roteador cria a rede; o AP apenas distribui o sinal.</dd>
+<dt>Patch panel</dt><dd>Organiza os cabos em ambientes profissionais.</dd>
+<dt>Rack, servidores e firewall</dt><dd>Junto com o switch, formam a estrutura de empresas e datacenters.</dd></dl></div>
+<div class="card" id="m-internet"><h2>Como funciona a internet</h2>
+<p>O dispositivo envia a requisição, ela passa pelo roteador, chega ao servidor do site e a resposta volta para a tela.</p><dl>
+<dt>Endereço IP</dt><dd>Identifica o dispositivo na rede. Ex.: 192.168.1.1</dd>
+<dt>Máscara de rede</dt><dd>Define o tamanho da rede e separa rede de host. Ex.: 255.255.255.0</dd>
+<dt>Gateway</dt><dd>O portão de saída da rede para a internet.</dd>
+<dt>DNS</dt><dd>Traduz o nome do site em IP.</dd></dl></div>
+<div class="card full" id="m-cabos"><h2>Cabos e crimpagem</h2>
+<p>Tipos do manual: Cat5, Cat5e e Cat6. Cabo limitado a 100 mega nunca passa disso no teste, seja qual for o plano.</p>
+<div class="cab"><div><h3>T568A</h3><ol id="ca"></ol></div><div><h3>T568B</h3><ol id="cb"></ol></div></div></div>
+<div class="card full" id="m-osi"><h2>Modelo OSI no atendimento</h2><table class="stack"><thead><tr><th>Camada</th><th>Função</th><th>No suporte</th></tr></thead><tbody id="osi"></tbody></table></div>
+</div><h2>Para que serve cada plataforma</h2><div class="msgs" id="acc"></div></section>
+</main>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script>{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+// Roteiros: a alinhar com o cliente, p passos {t título, i itens, se [situação, o que fazer], w atenção, cmd testes}, m mensagens
+const P=[
+{id:'loss',t:'LOSS / luz vermelha',d:'Sem sinal de fibra',k:'los vermelho fibra rompida drop sem conexao sem internet caiu ont onu tecnico',
+a:['Desde quando está sem conexão?','Tem alguma luz vermelha? Peça uma foto do equipamento','Mexeram no cabo ou no aparelho?'],
+p:[{t:'Confira a CTO',i:['Veja no histórico de sinal se a queda foi LOSS.','Abra o perfil fibra do cliente e veja se os outros da mesma CTO estão online.'],se:[['Todos da CTO estão OFF','É infra. Siga o roteiro de rompimento.'],['Só ele está OFF','Continue aqui.']]},
+{t:'Confira o equipamento com o cliente',i:['ONT: conector da fibra bem encaixado e cabo da fonte firme.','ONU + roteador: cabo de rede da LAN da ONU até a WAN do roteador.']},
+{t:'Reautorize',i:['Desautorize e autorize o equipamento de novo.','Peça para tirar da tomada e recolocar.']},
+{t:'Feche o caso',se:[['Voltou','Confirme com o cliente e encerre.'],['Continua em LOSS','Agende o técnico externo.']]}],m:['iniL','foto','caboF','fim1']},
+{id:'cto',t:'Rompimento / CTO toda OFF',d:'Vários clientes sem conexão',k:'rompimento infra pon varios clientes regiao cto off instabilidade queda geral',
+a:['Qual é a CTO e a PON do cliente?','Algum vizinho também está sem internet?'],
+p:[{t:'Meça o tamanho do problema',i:['No IXC, abra o perfil fibra do cliente e veja se todos da CTO estão offline.','Confira as CTOs ao redor, seguindo o sentido do cabo da fibra.','Veja se a PON inteira caiu.'],se:[['Toda a CTO OFF, ou várias CTOs','É infra.'],['Só um cliente em LOSS','É técnico externo. Siga o roteiro de LOSS.']]},
+{t:'Acione a infraestrutura',i:['Informe a CTO, a PON, o horário da queda e quantos clientes caíram.']},
+{t:'Avise os clientes',i:['Mande a mensagem de rompimento com o prazo.']},
+{t:'Quando a CTO voltar',se:[['O cliente não voltou junto','Peça para reiniciar na tomada o roteador e a ONU.'],['Mesmo assim não voltou','Siga o roteiro de LOSS.']]}],m:['romp','rompV','rompC','inst','desc']},
+{id:'dying',t:'Dying Gasp / equipamento apagado',d:'Queda por falta de energia',k:'dying gasp energia fonte tomada nao liga apagado queimada',
+a:['Tem energia no local?','Alguma luz do aparelho está acesa? Peça uma foto'],
+p:[{t:'Confira a queda',i:['Olhe o relatório de quedas do cliente.']},
+{t:'Teste a tomada',i:['Peça para ligar o equipamento em outra tomada.']},
+{t:'Teste a fonte',i:['ONT: teste outra fonte que o cliente tenha.','ONU que não liga: teste nela a fonte do roteador.'],w:'Só teste se a voltagem e o conector da etiqueta forem iguais. Fonte errada pode queimar o aparelho.'},
+{t:'Feche o caso',se:[['Ligou com outra fonte','A fonte queimou. Agende o técnico para trocar.'],['Não liga de jeito nenhum','Agende o técnico externo.'],['Ligou, mas sem conexão','Volte a olhar o sinal de fibra.']]}],m:['foto','tomada']},
+{id:'off',t:'Com sinal, mas offline',d:'Fibra boa e sem conexão',k:'offline pppoe onu wan cabo pon apagado autenticacao luzes normais',
+a:['Qual nome de Wi-Fi aparece no celular?','As luzes estão normais? Peça uma foto'],
+p:[{t:'Veja se é cliente da DAX',se:[['Está no IXC, mas não consta online nem tem atendimento','Provavelmente é da DAX. Consulte na aba Clientes DAX.'],['É cliente da AW','Continue aqui.']]},
+{t:'Confira o básico',i:['Sinal de fibra no padrão.','PPPoE certo no equipamento.','LEDs: PON apagado indica falta de autenticação. Wi-Fi sem acesso indica problema no roteador.']},
+{t:'Reinicie e reautorize',i:['Reinicie a ONU.','Se não voltar, desautorize e autorize a ONU.']},
+{t:'Confira o cabo entre os aparelhos',i:['ONU → cabo de rede → porta WAN do roteador. Se não estiver assim, esse é o problema.']},
+{t:'Feche o caso',se:[['Aparece uma rede “AW-…”','O roteador foi resetado. Siga o roteiro de roteador resetado.'],['Nada resolveu','Chame o N2. Se estiver sozinho, agende o técnico externo.']]}],m:['ini','foto','caboR','fim1']},
+{id:'reset',t:'Roteador resetado (rede “AW-”)',d:'Configurar o equipamento de novo',k:'rede aw awrs reset resetado mac radius log ip configurar roteador pppoe wifi',
+a:['Aparece alguma rede começando com “AW-”?','Qual nome e qual senha o cliente quer no Wi-Fi?'],
+p:[{t:'Ache o equipamento',i:['No IXC, pesquise por AWRS. Vai aparecer o nome da AW Fibra.','Pesquise AWRS nos logins e abra o contrato do login.','Clique em Log Radius → Login.','Localize o MAC do roteador do cliente e pegue o IP.'],w:'O último caractere do MAC sempre vai ser diferente. Compare o restante.'},
+{t:'Configure o roteador',i:['Acesse o roteador pelo IP.','Coloque o nome e a senha do Wi-Fi.','Coloque o PPPoE do cliente. O roteador vai reiniciar.']},
+{t:'Feche o caso',se:[['Conectou','Encerre e documente.'],['O MAC não aparece ou não conecta','Reveja o cabo e o PPPoE. Depois chame o N2.']]}],m:['wifi','fim1']},
+{id:'lento',t:'Lentidão',d:'Navegação lenta ou oscilando',k:'lentidao lento travando oscilando wifi sinal atenuado dbm distancia jogo netflix',
+a:['É em todos os dispositivos ou só em um?','É no Wi-Fi ou no cabo?','Tem horário certo?','Outros sites e aplicativos também travam?'],
+p:[{t:'Compare o sinal com a CTO',i:['No IXC, abra o perfil fibra do cliente e veja o sinal de todos da CTO.','Normal: entre -17 e -25 dBm. Sinal alto (irregular): -28 dBm ou pior.'],se:[['Só ele está atenuado','Problema no drop. Agende o técnico.'],['Vários da CTO atenuados','Acione a infra.'],['Sinal normal','Continue aqui.']]},
+{t:'Confira o roteador e a instalação',i:['Use a rede 5 GHz e teste perto do roteador.','Roteador fora de móveis e longe de obstáculos.','Veja a quantidade de aparelhos e se há repetidor.','Reinicie o roteador.']},
+{t:'Confira o cabo e a porta',i:['Veja se o cabo de rede está danificado.','Teste outra porta LAN.']},
+{t:'Feche o caso',se:[['Só um aparelho lento','O problema é o aparelho ou o Wi-Fi, não a fibra.'],['Só um site ou aplicativo','O problema é o serviço de destino. Explique ao cliente.'],['Tudo lento mesmo no cabo','Faça os testes do roteiro de perda de pacotes.']]}],m:['iniT','perto','fim2']},
+{id:'tv',t:'TV ou IPTV travando',d:'Smart TV e TV Box',k:'tv smart iptv box youtube travando canal filme',
+a:['É Smart TV ou aparelho de IPTV?','A TV está longe do roteador?','Está no Wi-Fi ou no cabo?'],
+p:[{t:'Smart TV',i:['Conecte na rede certa e veja a distância do roteador.','Se está perto e ainda trava, ligue por cabo.']},
+{t:'Aparelho de IPTV / TV Box',i:['Peça para testar o YouTube no mesmo aparelho.'],se:[['O YouTube roda bem','O problema é o servidor do IPTV, que fica fora do país.'],['O YouTube também trava','Siga o roteiro de lentidão.']]}],m:['iptv','perto']},
+{id:'perda',t:'Perda de pacotes',d:'Ping, tracert e WinMTR',k:'perda perca pacotes ping tracert winmtr anydesk jogo lag latencia noc',
+a:['Peça fotos dos testes que mostram a perda','Há um computador para acesso por AnyDesk?'],
+p:[{t:'Rode os testes por AnyDesk',i:['Mínimo de 100 pings em cada um. Guarde os prints.','Se possível, use o WinMTR para ver em que ponto a perda começa.'],cmd:1},
+{t:'Leia o resultado',se:[['Perda já até o roteador','É dentro da casa: cabo, porta LAN ou computador.'],['Só do roteador para fora','Mande para o NOC com os prints.'],['Sem perda','Veja se é só um site ou aplicativo.']],w:'Um * sozinho no tracert não é defeito.'}],m:['prints','noc']},
+{id:'veloc',t:'Teste de velocidade não bate',d:'Resultado abaixo do plano',k:'velocidade teste speedtest minhaconexao 100 mega cabo limitado plano dns onu',
+a:['O teste foi no Wi-Fi ou no cabo?','Em qual site foi feito?','Qual é o plano contratado?'],
+p:[{t:'No celular ou Wi-Fi',i:['Teste na rede 5G, perto do roteador.','Explique que, para bater o plano, só no computador com cabo.']},
+{t:'No computador com cabo',i:['Ligue direto no roteador.','Teste no MinhaConexão ou no Speedtest.','Veja se há DNS fixado no computador.','Faça ping para o roteador e veja se há perda.'],se:[['Para perto de 100 mega','O cabo é limitado a 100. Oriente a trocar.'],['Tem perda no ping','Siga o roteiro de perda de pacotes.']]},
+{t:'Se ainda não bater',i:['Teste direto na ONU, se houver.','Teste em outro servidor. O servidor do teste também pode falhar.'],se:[['Não bate em nenhum lugar','Pode ser defeito no equipamento. Agende o técnico.']]}],m:['velW','cabo100']},
+{id:'senha',t:'Trocar nome ou senha do Wi-Fi',d:'Pedido do cliente',k:'trocar alterar senha wifi nome rede cpf titular',
+a:['Peça sempre o CPF do titular','Qual nome e qual senha o cliente quer?'],
+p:[{t:'Confirme quem está pedindo',i:['Confira o CPF do titular no cadastro antes de mexer.'],w:'Sem o CPF do titular, não altere.'},
+{t:'Altere e confirme',i:['Acesse o roteador e troque o nome e a senha.','Avise que todos os aparelhos vão precisar conectar de novo.','Confirme com o cliente que conectou.']}],m:['cpf','wifi','fim2']},
+{id:'bloq',t:'Bloqueio por pagamento',d:'Contrato bloqueado',k:'bloqueio financeiro boleto pendencia pagamento desbloqueio',
+a:['Confira a situação do contrato no IXC'],
+p:[{t:'Encaminhe para o setor responsável',i:['Só o setor responsável faz o desbloqueio.','Fora do horário, avise que o atendimento volta às 8 horas.','Deixe a situação anotada.']}],m:['bloq','transf']}
+];
+const ACC=[
+['IXC Provedor','Cadastro, contrato, logins, sinal óptico e log radius.',['Pesquise o cliente pelo nome, CPF ou login.','Confira contrato, sinal de fibra e histórico de quedas.','No perfil fibra do cliente, veja a CTO e compare o sinal com os outros clientes.','Para roteador resetado, pesquise por AWRS.']],
+['U2000','Ver todos os clientes que estão na PON de cada CTO e fazer a conferência de CTO.',null,'a-conf'],
+['Rede Azul','Liberação de equipamento de cliente atendido por essa rede.',null,'a-azul'],
+['Fibra Prime','Autorização de equipamento de cliente que está na CTO da Prime. Se a CTO for nossa, a ativação é pelo IXC.',null,'a-qual'],
+['SGP','Ver se o cliente da DAX está online ou offline. Não faz ativação.',null,'a-sgp']
+];
+const M=[
+['ini','Início','Atendimento geral','Olá{cli}, tudo bem? Meu nome é {eu}, sou do suporte da AW Fibra. Vou iniciar algumas verificações para identificar a origem do problema. Durante o processo, poderei solicitar alguns testes e informações adicionais. Tudo bem?'],
+['iniL','Início','Cliente sem conexão (LOSS)','Olá{cli}, tudo bem? Meu nome é {eu}, sou do suporte da AW Fibra. Vou iniciar algumas verificações para identificar a origem da sua desconexão. Durante o processo, poderei solicitar alguns testes e informações adicionais. Tudo bem?'],
+['iniT','Início','Lentidão','Olá{cli}, tudo bem? Meu nome é {eu}, sou do suporte da AW Fibra. Vou iniciar algumas verificações para identificar por que está ocorrendo essa lentidão. Durante o processo, poderei solicitar alguns testes e informações adicionais. Tudo bem?'],
+['rec','Início','Chamado recebido, em análise','Fique tranquilo(a), já estou fazendo uma análise geral do seu caso e em seguida te darei um retorno para darmos continuidade.'],
+['romp','Rompimento','Rompimento na região','Olá{cli}, meu nome é {eu}, do suporte da AW Fibra. Foi identificado um rompimento de fibra óptica na sua região, o que está causando a indisponibilidade da internet no momento.\nNossa equipe técnica já foi acionada e está trabalhando para realizar os reparos o mais rápido possível. A previsão para normalização é de até {prazo} horas.\nCaso a conexão não volte dentro desse período, por favor, entre em contato conosco para que possamos analisar o caso.'],
+['rompV','Rompimento','Rompimento resolvido','Olá{cli}! Verifiquei que houve um rompimento anteriormente, porém o problema já foi solucionado. No momento, sua conexão está online. Pode desligar e ligar o roteador da tomada, por favor?'],
+['rompC','Rompimento','CTO voltou, mas o cliente não','{saud}{cli}! A conexão da sua região já voltou. Pode reiniciar os equipamentos na tomada, tanto o roteador quanto a ONU, e me avisar se normalizou?'],
+['inst','Rompimento','Instabilidade na rede','{saud}{cli}, tudo bem?\nIdentificamos uma instabilidade na nossa rede neste momento e já estamos realizando os procedimentos necessários para a resolução. Em até meia hora a sua conexão deve normalizar, ok?'],
+['desc','Rompimento','Cliente insatisfeito com o tempo sem conexão','Entendo perfeitamente quão ruim é ficar sem internet. Se fosse possível resolver internamente, eu faria agora mesmo, mas este é um caso externo. O que consigo fazer é te orientar sobre o andamento das nossas equipes. Você também pode solicitar desconto pelos dias em que ficou sem conexão.'],
+['transf','Transferência','Para o setor responsável','Neste caso, será necessário transferir seu atendimento para o setor responsável, que possui acesso às ferramentas adequadas para dar continuidade à sua solicitação.\nPeço que aguarde alguns instantes. Não se preocupe, já repassarei as informações coletadas para agilizar seu atendimento.'],
+['bloq','Transferência','Bloqueio por pagamento, fora do horário','{saud}{cli}, tudo bem? O motivo da sua desconexão é uma pendência de pagamento. O departamento responsável não está disponível no momento, somente amanhã, a partir das 8 horas. Vou deixar tudo orientado para o setor, pois somente eles têm a ferramenta necessária para o desbloqueio. Desejo {des} e uma ótima semana!'],
+['fora','Transferência','Departamento fora do expediente','Olá{cli}! Devido ao fim do expediente, no momento somente o suporte está funcionando. Esse procedimento é feito pelo departamento responsável, então vou encaminhar para que eles te ajudem assim que estiverem disponíveis, tudo bem?'],
+['outro','Transferência','Fim do meu expediente, outro atendente continua amanhã','Devido ao fim do meu expediente, estarei transferindo o atendimento para que outro analista continue amanhã, na parte da manhã. Já deixei orientado sobre a sua situação. Qualquer coisa, estamos à sua disposição. Desejo {des} e uma ótima semana!'],
+['sab','Transferência','Sábado, continua na segunda-feira','Devido ao fim do meu expediente, estarei transferindo o atendimento para que outro analista continue na segunda-feira de manhã. Já deixei orientado sobre a sua situação. Qualquer coisa, estamos à sua disposição. Desejo {des} e uma ótima semana!'],
+['pausa','Transferência','Pausa: volto em uma hora','Devido à minha pausa, estarei me ausentando por aqui. Daqui a uma hora volto para continuar o atendimento!'],
+['pausaT','Transferência','Pausa: outro atendente assume','Devido à minha pausa, estarei me ausentando por aqui. Vou transferir o atendimento para outro analista continuar com você!'],
+['fim1','Encerramento','Pedir confirmação','Olá{cli}, os testes foram concluídos e o serviço foi normalizado. Poderia confirmar se está funcionando corretamente agora?'],
+['fim2','Encerramento','Encerrar após a confirmação','Agradeço pelo nosso atendimento, foi um prazer te ajudar. Conte com a AW Fibra! Desejo {des} e uma ótima semana!'],
+['semI','Encerramento','Cliente não responde','Devido à falta de interação, estarei encerrando o atendimento por aqui. Qualquer coisa, estamos à sua disposição. Desejo {des} e uma ótima semana!'],
+['fimI','Encerramento','Encerrar após instabilidade','Estarei encerrando o atendimento por aqui. Caso continue instável depois do prazo, é só nos chamar. Desejo {des} e uma ótima semana!'],
+['fimE','Encerramento','Fim do expediente','Devido ao fim do meu expediente, estarei encerrando o atendimento por aqui. Qualquer coisa, estamos à sua disposição. Desejo {des} e uma ótima semana!'],
+['foto','Pedidos ao cliente','Foto do equipamento','Consegue me enviar uma foto do equipamento, mostrando as luzes e os cabos, por gentileza?'],
+['caboF','Pedidos ao cliente','Conferir fibra e fonte','Pode verificar se o cabo da fibra e o cabo da fonte estão bem encaixados no aparelho? Cuidado para não dobrar o cabo da fibra.'],
+['caboR','Pedidos ao cliente','Conferir o cabo entre ONU e roteador','Pode conferir o cabo de rede que liga os dois aparelhos? Uma ponta fica na porta LAN da ONU e a outra na porta WAN do roteador.'],
+['tomada','Pedidos ao cliente','Testar outra tomada','Pode tirar o equipamento dessa tomada e testar em outra, por favor?'],
+['perto','Pedidos ao cliente','Testar perto do roteador','Pode chegar perto do roteador, conectar na rede 5G e testar de novo, por favor?'],
+['prints','Pedidos ao cliente','Prints da perda de pacotes','Pode me enviar fotos ou prints dos testes que mostram a perda de pacotes, por favor?'],
+['wifi','Pedidos ao cliente','Nome e senha do Wi-Fi','Qual nome e qual senha você quer usar no seu Wi-Fi?'],
+['cpf','Pedidos ao cliente','CPF do titular','Para fazer essa alteração com segurança, pode me confirmar o CPF do titular do contrato, por favor?'],
+['iptv','Explicações','IPTV travando','Pode abrir um vídeo no YouTube e me dizer se trava também? Os aparelhos de IPTV buscam o conteúdo em servidores fora do país, e isso pode causar lentidão mesmo com a sua internet boa.'],
+['velW','Explicações','Teste de velocidade no Wi-Fi','Faça o teste no Wi-Fi 5G, perto do roteador. Para bater a velocidade contratada, o teste precisa ser em um computador ligado por cabo no roteador, porque o Wi-Fi sofre interferência da distância e de outros dispositivos.'],
+['cabo100','Explicações','Cabo limitado a 100 mega','O seu cabo de rede é limitado a 100 mega, então o teste nunca vai passar disso. Trocando por um cabo Gigabit, o resultado deve subir.'],
+['os','Modelos internos','O.S. para o técnico','Nome do Cliente: \nLocal: \nPreferência de horário: sem restrição\nAssunto: \nNível de Prioridade: ( ) Baixo ( ) Normal ( ) Alta ( ) Crítica\nO que já foi feito: '],
+['ativP','Modelos internos','Ativação feita, técnico confere a conexão','Equipamento autorizado. Sinal de fibra: ___ dBm. Segue o print. Pode ver se subiu a conexão, por favor?'],
+['conf','Modelos internos','Conferência de CTO','CLIENTE: \nCONFERÊNCIA DE CTO - \nOLT - \nFRAME: / SLOT: / PORT: \nDATA CONFERÊNCIA: \n\nCLIENTES QUE JÁ CONSTAM FORA ANTES DA CONFERÊNCIA\n1 - \n2 - \n3 - \n4 - \n5 - \n6 - \n7 - \n8 - \n9 - \n10 - \n11 - \n12 - \n13 - \n14 - \n15 - \n16 - \n\nPORTAS\n1 - \n2 - \n3 - \n4 - \n5 - \n6 - \n7 - \n8 - \n9 - \n10 - \n11 - \n12 - \n13 - \n14 - \n15 - \n16 - \n\nTÉCNICO: \nPROTOCOLO: '],
+['porta','Modelos internos','Testar porta da CTO, para o técnico','Pode tirar o conector da porta ___ da CTO, por favor? Vou verificar no U2000 se cai algum cliente. Se cair, te aviso para recolocar.'],
+['ativ','Modelos internos','Ativação feita, para o técnico','Equipamento ativado. Sinal óptico da ativação: ___ dBm. Segue o print.'],
+['noc','Modelos internos','Texto para o NOC','Cliente relata lentidão em todos os dispositivos, tanto Wi-Fi quanto cabo. Roteador verificado e sem anormalidades. Sinal óptico do cliente: ___ dBm. Sinal da CTO: ___ dBm. Outros clientes da mesma CTO/PON: ___. Testes de ping e traceroute: ___. Solicito análise da rede.'],
+['recl','Reclamação','Pedido de desculpas','Sinto muito que isso tenha acontecido e peço desculpas pela situação. Vou encaminhar para o setor responsável, porque essa situação não faz parte do nosso padrão de atendimento.']
+];
+const OSI=[['7. Aplicação','O que o usuário utiliza','HTTP, HTTPS, DNS, aplicativos'],['6. Apresentação','Formato, criptografia e compressão','SSL/TLS, JPEG, UTF-8'],['5. Sessão','Mantém a comunicação','RPC, NetBIOS'],['4. Transporte','Entrega dos dados','TCP, UDP e portas'],['3. Rede','Escolhe o caminho','IP, DHCP, gateway, ping e tracert'],['2. Enlace','Comunicação local','MAC, ONU, Ethernet, Wi-Fi, switch'],['1. Física','Sinal','Fibra, cabo, conectores, LOS']];
+const CT={'Branco/Verde':'repeating-linear-gradient(90deg,#fff 0 14px,#1f9d4d 14px 22px)','Verde':'#1f9d4d','Branco/Laranja':'repeating-linear-gradient(90deg,#fff 0 14px,#f07c12 14px 22px)','Laranja':'#f07c12','Azul':'#1e63d6','Branco/Azul':'repeating-linear-gradient(90deg,#fff 0 14px,#1e63d6 14px 22px)','Branco/Marrom':'repeating-linear-gradient(90deg,#fff 0 14px,#7a4a24 14px 22px)','Marrom':'#7a4a24'};
+const cab=l=>l.map(c=>`<li>${c}<i style="background:${CT[c]}"></i></li>`).join('');
+
+let S={prob:'loss',cat:'Todos'};
+const hr=new Date().getHours(); $('per').value=hr<12?'dia':hr<18?'tarde':'noite';
+const save=()=>{try{localStorage.setItem('guia-n1-eu',$('eu').value)}catch{}};
+const fill=t=>{const p=$('per').value,c=$('cli').value.trim(),sa={dia:'Bom dia',tarde:'Boa tarde',noite:'Boa noite'}[p],d={dia:'um ótimo dia',tarde:'uma ótima tarde',noite:'uma ótima noite'}[p];
+ return t.replace('{cli}',()=>c?', '+c:'').replace('{eu}',()=>$('eu').value.trim()||'[seu nome]').replace('{saud}',sa).replace('{des}',d).replace('{prazo}',$('prazo').value)};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2200)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copiado')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?'Copiado':'Não deu para copiar. Selecione o texto e use Ctrl+C.')}};
+const msg=id=>{const m=M.find(x=>x[0]===id);return `<div class="say"><strong>${m[2]}</strong><span>${esc(fill(m[3]))}</span><button class="bt" data-msg="${id}">Copiar mensagem</button></div>`};
+const CMD=[['1. Computador até o roteador','ping -n 100 192.168.1.1','Troque pelo gateway que aparece no ipconfig'],['2. Computador até o DNS primário da AW','ping -n 100 200.229.84.1',''],['3. Computador até o DNS secundário da AW','ping -n 100 200.229.84.3',''],['4. Computador até fora da rede','ping -n 100 8.8.8.8',''],['5. Caminho completo','tracert 8.8.8.8','']];
+
+const se=l=>`<dl class="se">${l.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+const li=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const drawProb=()=>{const p=P.find(x=>x.id===S.prob),sc=$('plist').scrollLeft;
+ $('plist').innerHTML=P.map(x=>`<button data-p="${x.id}" aria-pressed="${x===p}">${x.t}</button>`).join('');
+ $('plist').scrollLeft=sc;$('rot').innerHTML=`<h2 id="pq" tabindex="-1">${p.t}</h2><div class="say al"><strong>Alinhe primeiro</strong>${li(p.a)}</div>`+
+ `<ol class="steps">${p.p.map(s=>`<li><h3>${s.t}</h3>${s.i?li(s.i):''}${s.cmd?`<dl class="cmd">${CMD.map(c=>`<dt>${c[0]}</dt><dd class="row"><code>${c[1]}</code><button class="bt g" data-txt="${c[1]}" aria-label="Copiar ${c[1]}">Copiar</button>${c[2]}</dd>`).join('')}</dl>`:''}${s.se?se(s.se):''}${s.w?`<p class="warn"><strong>Atenção:</strong> ${s.w}</p>`:''}</li>`).join('')}</ol>`+
+ `<h3>Scripts para copiar</h3>${p.m.map(msg).join('')}`};
+const drawMsgs=()=>{const cs=['Todos',...new Set(M.map(m=>m[1]))];
+ $('cats').innerHTML=cs.map(c=>`<button data-cat="${c}" aria-pressed="${c===S.cat}">${c}</button>`).join('');
+ $('msgs').innerHTML=M.filter(m=>S.cat==='Todos'||m[1]===S.cat).map(m=>`<article id="msg-${m[0]}"><h3>${m[2]}</h3><p>${esc(fill(m[3]))}</p><button class="bt" data-msg="${m[0]}">Copiar</button></article>`).join('')};
+const quem=()=>{$('quem').textContent=$('eu').value.trim()||'Suporte'};
+const drawAcc=()=>{$('acc').innerHTML=ACC.map(a=>`<article><h3>${a[0]}</h3><p>${a[1]}</p>${a[2]?li(a[2]):a[3]?`<button class="bt" data-h="${a[3]}">Ver passo a passo</button>`:''}</article>`).join('')};
+const all=()=>{quem();drawProb();drawMsgs()};
+const route=()=>{let h=location.hash.slice(1),sub='';h={diagnostico:'problemas',mensagens:'scripts',encaminhar:'scripts',acessos:'ativacao'}[h]||h;
+ if(h.startsWith('p-')&&P.some(p=>'p-'+p.id===h)){S.prob=h.slice(2);drawProb();h='problemas'}
+ else if(/^[ma]-/.test(h)&&$(h)){sub=h;h=$(h).closest('section').id.slice(2)}
+ const vs=['inicio','problemas','scripts','conferencia','ativacao','dax','manual'];if(!vs.includes(h))h='inicio';
+ for(const v of vs)$('v-'+v).hidden=v!==h;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ const at=document.querySelector('nav [aria-current]'),nv=at.parentNode;nv.scrollLeft=at.offsetLeft-(nv.clientWidth-at.offsetWidth)/2;
+ if(sub)$(sub).scrollIntoView();else scrollTo(0,0)};
+
+// Busca
+const pal=s=>' '+norm(s).replace(/\\n/g,' ').replace(/[^a-z0-9.]+/g,' ');
+const IX=[...P.map(p=>({g:'Problema',t:p.t,d:p.d,a:'p:'+p.id,k:p.k,x:JSON.stringify([p.a,p.p])})),
+ ...ACC.map(a=>({g:'Plataforma',t:a[0],d:a[1],a:'man:'+(a[3]||'acc'),k:'acesso plataforma'+(/azul|prime/i.test(a[0])?' liberacao liberar equipamento':''),x:''})),
+ ...M.map(m=>({g:'Mensagem',t:m[2],d:m[3].replace(/\{\w+\}/g,'').slice(0,110)+'…',a:'msg:'+m[0],x:m[1]+' '+m[3],k:m[1]})),
+ ...[...document.querySelectorAll('.man .card')].map(c=>({g:c.id[0]==='a'?'Passo a passo':'Manual',t:c.querySelector('h2').textContent,d:(c.querySelector('p,dd')?.textContent||'Tabela das 7 camadas').slice(0,110),a:'man:'+c.id,x:c.innerHTML.replace(/<[^>]*>/g,' ')+(c.id==='m-osi'?OSI.flat().join(' '):c.id==='m-cabos'?' '+Object.keys(CT).join(' '):''),k:''}))]
+ .map(e=>({...e,nt:pal(e.t),nk:pal(e.k),nx:pal(e.x+' '+e.d)}));
+const STOP=new Set(['de','da','do','o','a','os','as','e','no','na','em','com','que','um','uma','esta','para','cliente']);
+const search=()=>{const q=norm($('busca').value).split(/[^a-z0-9.]+/).filter(w=>w&&!STOP.has(w));$('res').hidden=!q.length;
+ if(!q.length){$('res').innerHTML='';return}
+ const r=IX.map(e=>{let s=0,hit=0;for(const z of q){const w=' '+z,p=(e.nk.includes(w)?5:0)+(e.nt.includes(w)?4:0)+(e.nx.includes(w)?1:0);if(p)hit++;s+=p}return{e,s,hit}}).filter(r=>r.hit===q.length||(q.length>2&&r.hit>=q.length-1)).sort((a,b)=>b.hit-a.hit||b.s-a.s).slice(0,8);
+ $('res').innerHTML=r.length?r.map(({e})=>`<button data-res="${e.a}"><small>${e.g}</small><strong>${e.t}</strong><span>${e.d}</span></button>`).join(''):'<p>Nada encontrado. Tente uma palavra só, como “lento”, “fonte” ou “cabo”, ou comece pelas luzes no Início.</p>'};
+
+$('sit').innerHTML=['off','cto','tv','perda','veloc','senha','bloq'].map(i=>P.find(p=>p.id===i)).map(p=>`<button data-p="${p.id}"><strong>${p.t}</strong><span>${p.d}</span></button>`).join('')+'<button data-h="ativacao"><strong>Ativação de clientes</strong><span>Rede Azul, Prime, i7, GRP e Serentel</span></button>';
+drawAcc();
+$('osi').innerHTML=OSI.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('ca').innerHTML=cab(['Branco/Verde','Verde','Branco/Laranja','Azul','Branco/Azul','Laranja','Branco/Marrom','Marrom']);
+$('cb').innerHTML=cab(['Branco/Laranja','Laranja','Branco/Verde','Azul','Branco/Azul','Verde','Branco/Marrom','Marrom']);
+
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.p){go('p-'+d.p);setTimeout(()=>$('pq').focus({preventScroll:true}),60)}
+ else if(d.h)go(d.h);
+ else if(d.msg)copy(fill(M.find(m=>m[0]===d.msg)[3]));
+ else if(d.txt)copy(d.txt);
+ else if(d.cat){S.cat=d.cat;drawMsgs()}
+ else if(d.res){$('busca').value='';search();const [k,i]=d.res.split(':');
+  if(k==='p')go('p-'+i);else if(i==='acc'){go('manual');setTimeout(()=>$('acc').scrollIntoView(),60)}else if(k==='man')go(i);
+  else{S.cat='Todos';drawMsgs();go('scripts');setTimeout(()=>$('msg-'+i).scrollIntoView({block:'center'}),60)}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='busca')return search();all();save()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
+$('busca').addEventListener('focus',()=>search());
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('busca').focus()}else if(e.key==='Escape')$('res').hidden=true});
+const F=['eu','cli','prazo'];
+try{$('eu').value=localStorage.getItem('guia-n1-eu')||''}catch{}
+const start=d=>{for(const i of F)if(d?.f?.[i])$(i).value=d.f[i];all();route()};
+all();route();
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({f:Object.fromEntries(F.map(i=>[i,$(i).value]))}));hot?.ready?hot.ready(start):start(hot?.data??{});
+}</script>
+</body>
+</html>
